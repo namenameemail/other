@@ -76,8 +76,13 @@ if [[ -n "${ONLY_TRIPLE:-}" ]]; then
 fi
 
 for triple in "${triples[@]}"; do
-  fetch_ytdlp "$triple" "$BIN/yt-dlp-$triple"
-  fetch_ffmpeg "$triple" "$BIN/ffmpeg-$triple"
+  if [[ "$triple" == *windows* ]]; then
+    fetch_ytdlp "$triple" "$BIN/yt-dlp-$triple.exe"
+    fetch_ffmpeg "$triple" "$BIN/ffmpeg-$triple.exe"
+  else
+    fetch_ytdlp "$triple" "$BIN/yt-dlp-$triple"
+    fetch_ffmpeg "$triple" "$BIN/ffmpeg-$triple"
+  fi
 done
 
 echo "binaries in $BIN"

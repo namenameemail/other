@@ -65,7 +65,15 @@ ensure_node() {
     log_skip "node $(node --version)"
     return
   fi
-  log_err "node/npm not found. install Node.js 18+ (https://nodejs.org or nvm)"
+  if [[ "$(uname -s)" == "Darwin" ]] && need_cmd brew; then
+    log_need "node (brew install node)"
+    brew install node
+  fi
+  if need_cmd node && need_cmd npm; then
+    log_ok "node $(node --version)"
+    return
+  fi
+  log_err "node/npm not found. Install Node.js 18+ from https://nodejs.org (macOS: brew install node)"
   exit 1
 }
 
@@ -211,12 +219,8 @@ main() {
       ensure_macos_brew
       ;;
     MINGW*|MSYS*|CYGWIN*)
-      log_err "Windows: install WebView2, VS Build Tools, Node, Rust — https://tauri.app/start/prerequisites/"
-      ensure_rust
-      ensure_node
-      ensure_npm_deps
-      ensure_sidecars
-      exit 0
+      log_err "On Windows run build-windows.cmd instead of setup-deps.sh"
+      exit 1
       ;;
     *)
       log_err "unsupported OS: $(uname -s)"
