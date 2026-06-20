@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Merger</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="card section">
+        <div class="section-toolbar">
+          <button id="btn-youtube-login" type="button" class="youtube-login-btn">
+            <span id="youtube-login-check" class="youtube-login-check" aria-hidden="true"></span>
+            YouTube login
+          </button>
+        </div>
+
+        <div class="clips-wrap">
+          <table class="clips-table">
+            <tbody id="clips-body"></tbody>
+          </table>
+          <button id="btn-add-clip" type="button" class="secondary">+ Добавить видео</button>
+        </div>
+
+        <p id="probe-status" class="hint"></p>
+
+        <label>Качество результата</label>
+        <div id="output-heights" class="quality-row selectable"></div>
+
+        <label>Папка для сохранения</label>
+        <div class="path-row">
+          <input id="output-dir" type="text" readonly placeholder="Выберите папку…" />
+          <button id="btn-pick-folder" type="button" class="secondary">Выбрать папку</button>
+        </div>
+
+        <div class="row">
+          <button id="btn-merge" type="button">Объединить</button>
+          <button id="btn-cancel-merge" type="button" class="secondary" disabled>Отмена</button>
+        </div>
+        <div id="merge-progress" class="merge-progress">
+          <p id="merge-progress-msg"></p>
+          <progress id="merge-progress-bar" value="0" max="100"></progress>
+        </div>
+        <div id="merge-result-row" class="merge-result-row">
+          <span id="merge-done-check" class="merge-done-check" hidden aria-hidden="true"></span>
+          <p id="merge-result"></p>
+        </div>
+        <p id="merge-error" class="error"></p>
+        <details id="merge-log-wrap" class="merge-log">
+          <summary>Лог (<span id="merge-log-path"></span>)</summary>
+          <pre id="merge-log"></pre>
+        </details>
+      </section>
+
+      <section class="card section">
+        <h2><span class="section-num">2</span> Загрузка на YouTube</h2>
+
+        <div class="row auth-row">
+          <button id="btn-login" type="button">Войти в YouTube</button>
+        </div>
+        <p id="upload-auth-status" class="hint"></p>
+
+        <details class="instructions">
+          <summary>Настройка Google OAuth (один раз)</summary>
+          <p class="hint">Нужна только для загрузки видео на ваш канал.</p>
+          <ol>
+            <li>
+              Открой
+              <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>.
+            </li>
+            <li>Создай или выбери проект.</li>
+            <li>
+              <strong>APIs &amp; Services → Library</strong> → включи
+              <strong>YouTube Data API v3</strong>.
+            </li>
+            <li>
+              <strong>OAuth consent screen</strong> → scopes:
+              <code>youtube.upload</code>, <code>youtube.readonly</code>.
+              В Testing добавь себя в Test users.
+            </li>
+            <li>
+              <strong>Credentials → Create credentials → OAuth client ID</strong> → тип
+              <strong>Desktop app</strong>.
+            </li>
+            <li>Скопируй Client ID и Client secret, вставь ниже, нажми «Сохранить».</li>
+          </ol>
+          <label>Client ID<input id="oauth-client-id" type="text" autocomplete="off" /></label>
+          <label>Client Secret<input id="oauth-client-secret" type="password" autocomplete="off" /></label>
+          <div class="row">
+            <button id="btn-save-oauth" type="button" class="secondary">Сохранить</button>
+            <button id="btn-logout" type="button" class="secondary">Выйти</button>
+          </div>
+        </details>
+
+        <label>Файл для загрузки</label>
+        <div class="path-row">
+          <input id="upload-file-path" type="text" class="mono" placeholder="Сначала объедините видео…" />
+          <button id="btn-pick-file" type="button" class="secondary">Выбрать файл</button>
+        </div>
+
+        <label>Название<input id="title" type="text" placeholder="Merged video" /></label>
+        <label>Описание<textarea id="description" rows="3"></textarea></label>
+        <label>Приватность
+          <select id="privacy">
+            <option value="private">Приватное</option>
+            <option value="unlisted">По ссылке</option>
+            <option value="public">Публичное</option>
+          </select>
+        </label>
+
+        <div class="row">
+          <button id="btn-upload" type="button">Загрузить</button>
+          <button id="btn-cancel-upload" type="button" class="secondary" disabled>Отмена</button>
+        </div>
+        <p id="upload-progress-step"></p>
+        <p id="upload-progress-msg"></p>
+        <progress id="upload-progress-bar" value="0" max="100"></progress>
+        <p id="upload-result"></p>
+        <p id="upload-error" class="error"></p>
+      </section>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

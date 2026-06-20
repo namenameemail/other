@@ -1,0 +1,15 @@
+{
+  "name": "youtube-merger",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "setup": "bash scripts/setup-deps.sh",
+    "fetch-binaries": "bash scripts/fetch-binaries.sh",
+    "build": "npm run fetch-binaries && npm run tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
